@@ -128,6 +128,13 @@ object for the source, pipe-first verbs, snake_case columns, data frames.
 * The knitr engine includes the rendered PNG as a figure again; with
   current knitr it printed the figure's path as text output.
 
+## Engine 0.19.2
+
+Tracks the rpic engine 0.19.2 (vendored crates 0.19.2). For R users: the dpic
+variables `dptextratio` (0.66) and `dpPPI` (96) are predefined, so dpic
+sources that size text with them (`textht = 11/72*dptextratio`) compile.
+Rendering of existing sources is the same as 0.19.1.
+
 ## Engine 0.19.1
 
 Tracks the rpic engine 0.19.1 (vendored crates 0.19.1). Nothing changes for R
