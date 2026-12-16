@@ -1,5 +1,19 @@
 # rpic (development version)
 
+## m4 and Circuit_macros
+
+* `rpic_m4(src, include =, inputs =, define =, name =, call_limit =)`
+  expands m4 source to pic with the m4 built into the engine (the rm4
+  crate, tested against GNU m4): `rpic_m4(src, include =
+  rpic_circuit_macros(), inputs = "svg.m4") |> rpic_svg()` draws a
+  Circuit_macros source with no m4 installed. The built-in m4 reads files
+  and runs nothing (`syscmd` has no shell); an m4 failure is an
+  `rpic_error` (`info$kind == "m4"`), m4's own warnings are `rpic_warning`
+  conditions. Needs the engine release that carries the `m4` feature.
+* `rpic_circuit_macros()` finds the Circuit_macros directory (option
+  `rpic.circuit_macros`, `CIRCUIT_MACROS`, then the TeX distribution). The
+  library is not shipped with rpic.
+
 ## API
 
 The API moves towards tidyverse style before the next CRAN release: one

@@ -15,7 +15,7 @@ path = 'document.rs'
 
 [dependencies]
 extendr-api = '*'
-rpic-core = "0.19.2"
+rpic-core = { version = "0.19.2", features = ["m4"] }
 rpic-render = "0.19.2"
 geopic-core = "0.19.2"
 serde = { version = "1", features = ["derive"] }

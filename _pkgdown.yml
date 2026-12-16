@@ -26,6 +26,13 @@ reference:
       - rpic_compile
       - rpic_manifest
       - rpic_scene
+  - title: m4 and Circuit_macros
+    desc: >
+      Expand m4 source to pic with the engine's built-in m4, to draw
+      Circuit_macros sources with no m4 installed.
+    contents:
+      - rpic_m4
+      - rpic_circuit_macros
   - title: Drawing data
     desc: Objects, named places and warnings of a drawing as data frames.
     contents:
