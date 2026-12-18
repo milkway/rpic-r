@@ -317,6 +317,37 @@ fn defined_by_source(scene_json: &str, names: &[&str], k: u32) -> Result<Vec<Str
 // Georeference `src`. Host features the source defines are control points
 // of its own geometry; the others are placed by a first pass's registration
 // and injected as places (or invisible boxes) before the final pass.
+// `text` (whole lines the host adds) put where pic will read it, and how
+// many lines the caller's own text moved down. pic reads nothing before
+// `.PS` (engine 0.20, as dpic), so with a `.PS` in the source the added
+// lines go right after it: the `.PS` line is lifted to the top and the lines
+// up to it are blanked (they were not read anyway), which keeps the shift
+// uniform. The same rule as the engine's Python and JS bindings.
+fn lead(text: &str, src: &str) -> (String, u32) {
+    let added = text.matches('\n').count() as u32;
+    let is_ps = |l: &str| {
+        l.strip_prefix(".PS")
+            .is_some_and(|rest| !rest.starts_with(|c: char| c.is_ascii_alphabetic()))
+    };
+    let lines: Vec<&str> = src.split('\n').collect();
+    let Some(ps) = lines.iter().position(|l| is_ps(l)) else {
+        return (format!("{text}{src}"), added);
+    };
+    let mut out = String::with_capacity(text.len() + src.len() + 1);
+    out.push_str(lines[ps]);
+    out.push('\n');
+    out.push_str(text);
+    for (i, l) in lines.iter().enumerate() {
+        if i > 0 {
+            out.push('\n');
+        }
+        if i > ps {
+            out.push_str(l);
+        }
+    }
+    (out, added + 1)
+}
+
 // Diagnostic positions are relative to the caller's `src`.
 pub fn run(
     src: &str,
@@ -329,9 +360,9 @@ pub fn run(
         return georef_pass(&p, 0, &gopts);
     }
     let names: Vec<&str> = feats.iter().map(|f| f.name.as_str()).collect();
-    let k = names.len() as u32;
     let placeholders: String = names.iter().map(|n| format!("{n}: (0, 0)\n")).collect();
-    let p1 = compile_pass(&format!("{placeholders}{src}"), k, copts)?;
+    let (text1, k) = lead(&placeholders, src);
+    let p1 = compile_pass(&text1, k, copts)?;
     let defined = defined_by_source(&p1.scene.json, &names, k)?;
     let own: Vec<geopic_core::NamedFeature> = feats
         .iter()
@@ -374,8 +405,8 @@ pub fn run(
         return Ok(first);
     }
     let pre = prelude(&first, &inject)?;
-    let k2 = pre.lines().count() as u32;
-    let p2 = compile_pass(&format!("{pre}{src}"), k2, copts)?;
+    let (text2, k2) = lead(&pre, src);
+    let p2 = compile_pass(&text2, k2, copts)?;
     let mut out = georef_pass(
         &p2,
         k2,

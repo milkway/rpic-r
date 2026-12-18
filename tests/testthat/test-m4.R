@@ -61,7 +61,20 @@ test_that("rpic_circuit_macros honours the option and reports absence", {
     unlink(dir, recursive = TRUE)
   })
   writeLines("", file.path(dir, "libcct.m4"))
+  # an incomplete copy (no svg.m4) is not taken
+  expect_false(identical(rpic_circuit_macros(error = FALSE), normalizePath(dir)))
+  writeLines("", file.path(dir, "svg.m4"))
   expect_identical(rpic_circuit_macros(), normalizePath(dir))
+})
+
+test_that("a numeric definition is written with a decimal point and in full", {
+  old <- options(OutDec = ",", digits = 3)
+  on.exit(options(old))
+  expect_identical(
+    trimws(rpic_m4("box wid W", define = list(W = 1.23456789))),
+    "box wid 1.23456789"
+  )
+  expect_identical(trimws(rpic_m4("X", define = c(X = "a b"))), "a b")
 })
 
 test_that("a Circuit_macros source draws when the library is installed", {

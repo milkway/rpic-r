@@ -54,12 +54,13 @@ rpic_m4 <- function(src, include = character(), inputs = character(),
   if (!is.character(src) || anyNA(src)) {
     stop("`src` must be a string of m4 source.", call. = FALSE)
   }
-  src <- paste(src, collapse = "\n")
+  src <- enc2utf8(paste(src, collapse = "\n"))
+  # the engine reads UTF-8: strings in another encoding are converted here
   chr <- function(x, what) {
     if (!is.character(x) || anyNA(x)) {
       stop(sprintf("`%s` must be a character vector.", what), call. = FALSE)
     }
-    x
+    enc2utf8(x)
   }
   include <- path.expand(chr(include, "include"))
   inputs <- chr(inputs, "inputs")
@@ -67,14 +68,24 @@ rpic_m4 <- function(src, include = character(), inputs = character(),
   if (length(define) && (is.null(names(define)) || any(!nzchar(names(define))))) {
     stop("`define` must be named: c(NAME = \"value\").", call. = FALSE)
   }
-  values <- vapply(define, function(v) paste(format(v, trim = TRUE), collapse = " "), "")
+  # a value as text: strings as they are, numbers with a decimal point and
+  # full precision whatever `OutDec`, `digits` and `scipen` say
+  as_text <- function(v) {
+    if (is.numeric(v)) {
+      v <- trimws(formatC(v, digits = 15, format = "g", decimal.mark = "."))
+    } else if (!is.character(v)) {
+      v <- as.character(v)
+    }
+    enc2utf8(paste(v, collapse = " "))
+  }
+  values <- vapply(define, as_text, "")
   if (!is.null(call_limit) &&
         !(is.numeric(call_limit) && length(call_limit) == 1L && !is.na(call_limit) && call_limit >= 1)) {
     stop("`call_limit` must be NULL or a positive number.", call. = FALSE)
   }
   limit <- if (is.null(call_limit) || is.infinite(call_limit)) 0 else call_limit
-  res <- rpic_m4_(src, include, inputs, as.character(names(define)), unname(values),
-                  as.character(name)[1], as.numeric(limit))
+  res <- rpic_m4_(src, include, inputs, enc2utf8(as.character(names(define))),
+                  unname(values), enc2utf8(as.character(name)[1]), as.numeric(limit))
   text <- .rpic_value(res, call)
   for (w in res$warnings) {
     warning(structure(
@@ -105,7 +116,7 @@ rpic_m4 <- function(src, include = character(), inputs = character(),
 rpic_circuit_macros <- function(error = TRUE) {
   ok <- function(d) {
     is.character(d) && length(d) == 1L && !is.na(d) && nzchar(d) &&
-      file.exists(file.path(d, "libcct.m4"))
+      all(file.exists(file.path(d, c("libcct.m4", "svg.m4"))))
   }
   candidates <- c(getOption("rpic.circuit_macros", NA_character_),
                   Sys.getenv("CIRCUIT_MACROS", NA_character_))
