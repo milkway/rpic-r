@@ -126,6 +126,25 @@ rextendr::vendor_crates(".")   # bundles crate sources into src/rust/vendor.tar.
 R CMD build .
 ```
 
+## Philosophy
+
+rpic follows the Unix way of building software, as Brian Kernighan tells it
+in *UNIX: A History and a Memoir*, and this package keeps to it in R:
+
+- **It adds nothing to the language.** The package is an interface to the
+  one rpic engine. A source drawn here gives the same picture on the
+  command line, in Python or in the browser.
+- **It is made for the pipe.** `pic()` holds the source as text and every
+  function takes it as its first argument:
+  `pic("box; arrow; circle") |> rpic_svg()`.
+- **What comes out is data R already knows.** A character string of SVG, a
+  data frame of objects, places or warnings, an `sf` object for a map.
+  The results carry no class of their own, so the rest of your code needs
+  to know nothing about rpic.
+
+The whole text is at
+[rpic.dev/docs/philosophy](https://rpic.dev/docs/philosophy/).
+
 ## Acknowledgments
 
 pic was created by **Brian W. Kernighan**; `dpic` and `circuit_macros` are
