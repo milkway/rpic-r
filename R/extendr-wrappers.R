@@ -17,6 +17,8 @@ rpic_scene_ <- function(src, circuits, texlabels, flatten, outline) .Call(wrap__
 
 rpic_compile_ <- function(src, circuits, texlabels, scene, flatten, outline) .Call(wrap__rpic_compile_, src, circuits, texlabels, scene, flatten, outline)
 
+rpic_m4_ <- function(src, include, inputs, define_names, define_values, name, call_limit) .Call(wrap__rpic_m4_, src, include, inputs, define_names, define_values, name, call_limit)
+
 rpic_geojson_ <- function(src, circuits, texlabels, options_json) .Call(wrap__rpic_geojson_, src, circuits, texlabels, options_json)
 
 rpic_maplibre_layers_ <- function(fc_json, opts_json) .Call(wrap__rpic_maplibre_layers_, fc_json, opts_json)

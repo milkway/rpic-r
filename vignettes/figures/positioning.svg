@@ -17,7 +17,8 @@
 <text font-size="11pt" stroke-width="0.266667" fill="black" x="111.466667" y="71.44" text-anchor="middle">midpoint</text>
 </g>
 <g id="s5">
-<polyline points="34.666667,34.133333 34.666667,5.333333 188.266667,5.333333 188.266667,34.133333 188.266667,34.133333" fill="none" stroke="black" stroke-width="1.066667"/>
+<polyline points="34.666667,34.133333 34.666667,5.333333 188.266667,5.333333 188.266667,31.934344" fill="none" stroke="black" stroke-width="1.066667"/>
+<polygon stroke-width="0" points="190.666667,24.533333 188.266667,34.133333 185.866667,24.533333" fill="black"/>
 </g>
 <g id="s6">
 <text font-size="11pt" stroke-width="0.266667" fill="black" x="111.466667" y="18.813333" text-anchor="middle">the long way</text>

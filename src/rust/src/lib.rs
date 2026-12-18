@@ -143,6 +143,43 @@ fn rpic_scene_(src: &str, circuits: bool, texlabels: bool, flatten: f64, outline
 // `passthrough`, `interactions`, `scroll` when the source has them and
 // `scene` when asked. A pic error comes back as `list(error =, info =)`
 // like every other shim function.
+// Expand m4 source to pic (engine `m4::expand`, the rm4 crate): `list(value
+// = <pic text>, warnings = <character>)`, or `list(error =, info =)` when m4
+// fails. `define_names`/`define_values` are parallel; `call_limit` is 0 for
+// no limit. Files are read with the local-CLI semantics of the other
+// functions; the built-in m4 runs no commands.
+#[extendr]
+fn rpic_m4_(
+    src: &str,
+    include: Vec<String>,
+    inputs: Vec<String>,
+    define_names: Vec<String>,
+    define_values: Vec<String>,
+    name: &str,
+    call_limit: f64,
+) -> List {
+    let m4 = rpic_core::M4Options {
+        include_dirs: include.into_iter().map(Into::into).collect(),
+        inputs,
+        defines: define_names.into_iter().zip(define_values).collect(),
+        source_name: Some(name.to_string()),
+        call_limit: Some(call_limit as u64).filter(|n| *n > 0),
+        ..Default::default()
+    };
+    let copts = rpic_core::CompileOptions {
+        m4: Some(m4),
+        ..Default::default()
+    };
+    match rpic_core::m4::expand(src, &copts) {
+        Ok(Some(e)) => {
+            let warnings: Vec<String> = e.warnings.into_iter().map(|w| w.message).collect();
+            list!(value = e.text, warnings = warnings)
+        }
+        Ok(None) => fail("internal: m4 was not asked for", None),
+        Err(e) => fail(&e.message, Some(&e.info)),
+    }
+}
+
 #[extendr]
 fn rpic_compile_(
     src: &str,
@@ -394,6 +431,7 @@ extendr_module! {
     fn rpic_manifest_;
     fn rpic_scene_;
     fn rpic_compile_;
+    fn rpic_m4_;
     fn rpic_geojson_;
     fn rpic_maplibre_layers_;
     fn rpic_geojson_bbox_;

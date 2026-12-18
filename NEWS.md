@@ -1,4 +1,40 @@
-# rpic (development version)
+# rpic 0.20.0
+
+## Engine 0.20.0
+
+Tracks the rpic engine 0.20.0 (vendored crates 0.20.0), which follows dpic
+more closely. Three changes can alter an existing source:
+
+* Text outside `.PS` ... `.PE` is not read. Put `define`, `copy` and
+  assignments after `.PS`; a source with no `.PS` at all is read whole, as
+  before.
+* A macro takes arguments only when the `(` stands against its name:
+  `node("a")`, not `node ("a")`.
+* Justified text says which point of an object `at` names: `box "x" ljust at
+  P` has its west side at `P`. Write `with .c at P` last to centre it. A text
+  with no `at` is centred on the current position.
+
+Also from the engine: `print` of a position, six-decimal `print`, `[ ... ]
+scaled f`, `[ ... ] ht h wid w`, dpic's arrowhead 3, `for` counting as dpic
+counts, and the fit to `maxpswid` without the width of the glyphs. The
+vignette figures `positioning` and `rlc` change: an arrow regains its head
+and a capacitor sits on its wire.
+
+The minimum Rust version is now 1.89 (the engine's renderer needs it).
+
+## m4 and Circuit_macros
+
+* `rpic_m4(src, include =, inputs =, define =, name =, call_limit =)`
+  expands m4 source to pic with the m4 built into the engine (the rm4
+  crate, tested against GNU m4): `rpic_m4(src, include =
+  rpic_circuit_macros(), inputs = "svg.m4") |> rpic_svg()` draws a
+  Circuit_macros source with no m4 installed. The built-in m4 reads files
+  and runs nothing (`syscmd` has no shell); an m4 failure is an
+  `rpic_error` (`info$kind == "m4"`), m4's own warnings are `rpic_warning`
+  conditions. Needs the engine release that carries the `m4` feature.
+* `rpic_circuit_macros()` finds the Circuit_macros directory (option
+  `rpic.circuit_macros`, `CIRCUIT_MACROS`, then the TeX distribution). The
+  library is not shipped with rpic.
 
 ## API
 

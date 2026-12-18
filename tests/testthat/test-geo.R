@@ -57,6 +57,23 @@ test_that("arguments override the source's variables", {
   expect_identical(reg$frame, "mercator")
 })
 
+test_that("features are injected into a source fenced by .PS and .PE", {
+  # the engine reads nothing before `.PS`: the injected places go after it
+  feats <- list(Recife = c(-34.8711, -8.0631), Olinda = c(-34.8553, -8.0089))
+  gj <- rpic_geojson("% a comment line
+.PS
+geo_lon = -34.8711; geo_lat = -8.0631; geo_scale = 1000
+line from Recife to Olinda
+.PE", features = feats)
+  expect_identical(attr(gj, "registration")$method, "two_points")
+  expect_identical(attr(gj, "warnings"), list())
+  # an error in the caller's text keeps the caller's line
+  e <- tryCatch(rpic_geojson(".PS\nline from Recife to Nowhere\n.PE", features = feats),
+                rpic_error = function(e) e)
+  expect_s3_class(e, "rpic_error")
+  expect_equal(e$info$line, 2)
+})
+
 test_that("features: list and data.frame forms, injected and own", {
   feats <- list(Recife = c(-34.8711, -8.0631), Olinda = c(-34.8553, -8.0089))
   gj <- rpic_geojson("geo_lon = -34.8711; geo_lat = -8.0631; geo_scale = 1000
