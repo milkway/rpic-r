@@ -1,16 +1,17 @@
-# CRAN comments — rpic 0.12.1 (update)
+# CRAN comments — rpic 0.20.0 (update)
 
-This is an update of rpic 0.11.3 (on CRAN since 2026-10-01). It tracks the
-upstream engine from 0.11.3 to 0.12.1 and adds one exported function,
-`rpic_scene()` (the engine's device-independent draw-list export). See
-NEWS.md.
+This is an update of rpic 0.12.1 (on CRAN since 2026-11-02). It tracks the
+upstream engine from 0.12.1 to 0.20.0 and adds to the R API: `pic()` source
+objects with pipe-first verbs, GeoJSON/sf export of georeferenced drawings
+(`rpic_geojson()`, `rpic_sf()`, MapLibre layers), and `rpic_m4()` for m4
+sources. See NEWS.md.
 
-* Rendering is byte-identical to 0.11.3 over the engine's whole example
-  corpus — the new engine line adds an opt-in export, not behavior changes.
-* The minimum Rust version stays 1.88 (`SystemRequirements:
-  rustc (>= 1.88.0)`, enforced at configure time by `tools/msrv.R`).
+* The functions of 0.12.1 are kept; there are no reverse dependencies.
+* The minimum Rust version moves from 1.88 to 1.89 (`SystemRequirements:
+  rustc (>= 1.89.0)`, enforced at configure time by `tools/msrv.R`); the
+  CRAN check machines ran rustc 1.92 or newer when 0.12.1 was checked.
 * `inst/AUTHORS` is regenerated from the refreshed dependency graph
-  (`data-raw/authors.R`, 181 crates).
+  (`data-raw/authors.R`, 176 crates).
 
 ## R CMD check results
 

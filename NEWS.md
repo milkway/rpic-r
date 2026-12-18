@@ -1,4 +1,26 @@
-# rpic (development version)
+# rpic 0.20.0
+
+## Engine 0.20.0
+
+Tracks the rpic engine 0.20.0 (vendored crates 0.20.0), which follows dpic
+more closely. Three changes can alter an existing source:
+
+* Text outside `.PS` ... `.PE` is not read. Put `define`, `copy` and
+  assignments after `.PS`; a source with no `.PS` at all is read whole, as
+  before.
+* A macro takes arguments only when the `(` stands against its name:
+  `node("a")`, not `node ("a")`.
+* Justified text says which point of an object `at` names: `box "x" ljust at
+  P` has its west side at `P`. Write `with .c at P` last to centre it. A text
+  with no `at` is centred on the current position.
+
+Also from the engine: `print` of a position, six-decimal `print`, `[ ... ]
+scaled f`, `[ ... ] ht h wid w`, dpic's arrowhead 3, `for` counting as dpic
+counts, and the fit to `maxpswid` without the width of the glyphs. The
+vignette figures `positioning` and `rlc` change: an arrow regains its head
+and a capacitor sits on its wire.
+
+The minimum Rust version is now 1.89 (the engine's renderer needs it).
 
 ## m4 and Circuit_macros
 
