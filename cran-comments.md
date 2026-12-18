@@ -18,6 +18,9 @@ sources. See NEWS.md.
 0 errors | 0 warnings | 1 note
 
 * Size of tarball: 14.2 MB, from the vendored Rust sources (see below).
+* win-builder R-devel also reports "Possibly misspelled words in
+  DESCRIPTION: Aplevich" — a surname (J. D. Aplevich, author of dpic and
+  Circuit_macros), spelled correctly.
 
 ## Rust code (CRAN policy compliance)
 
@@ -47,6 +50,7 @@ crate sources.
 ## Test environments
 
 * local macOS (R 4.6, rustc stable)
-* win-builder R-devel (offline vendored build), before submission
+* win-builder R-devel (2026-12-17 r91109 ucrt, offline vendored build):
+  Status 1 NOTE (the spelling note above)
 * GitHub Actions ubuntu-latest (R release, rustc stable) — R CMD check runs
   against the vendored, offline build on every push/PR.
