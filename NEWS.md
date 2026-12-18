@@ -1,3 +1,22 @@
+# rpic (development version)
+
+## Engine 0.21.0
+
+Tracks the rpic engine 0.21.0 (vendored crates 0.21.0), a second round of
+agreement with dpic. Three changes can alter an existing drawing:
+
+* The page is the box around everything placed, drawn or not: an `invis`
+  object takes its room, and so does the size a block declares
+  (`[ ... ] wid 2 ht 2`).
+* A TeX label (`texlabels`) written `below` sits as close under its
+  reference as one written `above` sits over it; it hung a text height lower.
+* `same` draws like the previous object of the kind (colours, thickness,
+  dashes, `invis`, a line's arrowheads), not only with its size.
+
+Also: the exact box of an arc, ordinals inside a block (`B. 2nd box`),
+`.thick`, and a line of TeX skipped to its end. `( sh "..." )` is accepted
+as an expression and gives -1: this package runs no shell command.
+
 # rpic 0.20.0
 
 ## Engine 0.20.0
