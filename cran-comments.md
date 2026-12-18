@@ -17,7 +17,7 @@ sources. See NEWS.md.
 
 0 errors | 0 warnings | 1 note
 
-* Size of tarball: 15.7 MB, from the vendored Rust sources (see below).
+* Size of tarball: 14.2 MB, from the vendored Rust sources (see below).
 
 ## Rust code (CRAN policy compliance)
 
@@ -39,7 +39,7 @@ The package statically links compiled Rust code via the extendr framework:
 
 ## Package size
 
-The source tarball (15.7 MB; 0.6.2 was 13.9 MB) exceeds the usual size
+The source tarball (14.2 MB; 0.12.1 was 15.7 MB) exceeds the usual size
 guideline because of the vendored Rust sources (`src/rust/vendor.tar.xz`), which the CRAN Rust policy requires
 for offline builds. The vendored archive is xz-compressed and contains only
 crate sources.
