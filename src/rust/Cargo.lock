@@ -385,9 +385,9 @@ dependencies = [
 
 [[package]]
 name = "geopic-core"
-version = "0.21.1"
+version = "0.21.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e3097d449372a3021a17dacbce04f0cfccad109b78351c12928322fee0f28656"
+checksum = "112d174a490a5b7d468b60e7632be8be433b0c12f63ca4684af3a0eb08cd96a6"
 dependencies = [
  "geographiclib-rs",
  "serde",
@@ -1009,18 +1009,18 @@ dependencies = [
 
 [[package]]
 name = "rpic-core"
-version = "0.21.1"
+version = "0.21.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53742ae132f28a558a35ddcf456d2a03adc30a6aca05ac146f0f4768c145ffb0"
+checksum = "51d0e85131142d028f11ba667ebeeed0641af0c22093c2171c659845b8745d1c"
 dependencies = [
  "rm4",
 ]
 
 [[package]]
 name = "rpic-render"
-version = "0.21.1"
+version = "0.21.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5f90597079cb6f83d68c82ab2202516b092c154cc5f3ffc545fbde2167f7113d"
+checksum = "bedf3c252f848623896ce06b6beaeee497aeef37df1d7082308254b46460f74b"
 dependencies = [
  "ratex-layout",
  "ratex-parser",

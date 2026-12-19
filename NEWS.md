@@ -1,8 +1,8 @@
 # rpic (development version)
 
-## Engine 0.21.1
+## Engine 0.21.2
 
-Tracks the rpic engine 0.21.1 (vendored crates 0.21.1; 0.21.1 changes
+Tracks the rpic engine 0.21.2 (vendored crates 0.21.2; 0.21.1 and 0.21.2 change
 nothing a drawing shows over 0.21.0). Engine 0.21.0 was a second round of
 agreement with dpic. Three changes can alter an existing drawing:
 
