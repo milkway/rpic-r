@@ -1,5 +1,27 @@
 # rpic (development version)
 
+## Engine 0.22.0
+
+Tracks the rpic engine 0.22.0 (vendored crates 0.22.0): a third round of
+agreement with dpic, found with the `examples/dpv` set of Circuit_macros.
+Six changes can alter an existing drawing, each the way dpic reads it:
+
+* The strings of a text object are written at one x, set by the first
+  string's justification and the declared `wid`, and that `wid` counts in
+  the page.
+* The last `from` written counts and, for an arc, the last `to`.
+* A bare length gives way to a direction word, a `to` or a `by` in its
+  segment: `line 0.3 left 0.5` goes 0.5 to the left.
+* `solid` and `invis` take no operand: `line invis 0.1` is a line of 0.1.
+* A justified text object placed by a corner (`"x" ljust with .w at P`)
+  stands `textoffset` clear of the point.
+* `continue to A then to B` adds A once.
+
+Also: what follows an `if` or a `for` whose body defines a macro reads the
+new macro; `print "text" > "file"` (written only when shell commands are
+allowed); a picture of thousands of blocks and variables is no longer
+quadratic.
+
 ## Engine 0.21.2
 
 Tracks the rpic engine 0.21.2 (vendored crates 0.21.2; 0.21.1 and 0.21.2 change
